@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Chat</title>
+</head>
+<body>
+    <h1>WebSocket Chat</h1>
+    <div id="chat"></div>
+    <input type="text" id="message" placeholder="Введите сообщение">
+    <button onclick="sendMessage()">Отправить</button>
+
+    <script>
+        const ws = new WebSocket('ws://localhost:8080');
+        ws.onmessage = function(event) {
+            const chat = document.getElementById('chat');
+            chat.innerHTML += `<p>${event.data}</p>`;
+        };
+
+        function sendMessage() {
+            const message = document.getElementById('message').value;
+            ws.send(message);
+        }
+    </script>
+</body>
+</html>
