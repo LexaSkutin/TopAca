@@ -1,14 +1,12 @@
 import asyncio
 import websockets
 
-async def handle_connection(websocket, path):
+async def handle_client(websocket, path):
     async for message in websocket:
-        print(f"Сообщение от клиента: {message}")
-        await websocket.send(f"Ответ сервера: {message}")
+        print(f"Получено сообщение: {message}")
+        await websocket.send(f"Сообщение получено: {message}")
 
-async def main():
-    async with websockets.serve(handle_connection, "localhost", 8080):
-        print("Сервер запущен на порту 8080")
-        await asyncio.Future()  # Бесконечный цикл
+start_server = websockets.serve(handle_client, "localhost", 8080)
 
-asyncio.run(main())
+asyncio.get_event_loop().run_until_complete(start_server)
+asyncio.get_event_loop().run_forever()
