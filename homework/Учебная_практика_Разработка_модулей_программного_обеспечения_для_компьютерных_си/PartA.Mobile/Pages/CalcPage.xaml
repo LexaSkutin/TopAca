@@ -1,0 +1,26 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/2001/XMLSchema-instance"
+             x:Class="PartA.Mobile.Pages.CalcPage"
+             x:DataType="viewModels:CalcViewModel"
+             Title="RLE Compression">
+    <VerticalStackLayout Spacing="10" Padding="10">
+        <HorizontalStackLayout Spacing="10">
+            <Picker x:Name="ModePicker" Title="Mode" ItemsSource="{Binding Modes}"
+                    SelectedItem="{Binding SelectedMode}" WidthRequest="150"/>
+            <Button Text="Select File" Command="{Binding SelectFileCommand}"/>
+        </HorizontalStackLayout>
+        
+        <Editor x:Name="InputEditor" Text="{Binding Input}" HeightRequest="100"/>
+        
+        <Button Text="Execute" Command="{Binding RunCommand}"/>
+        
+        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"/>
+        
+        <Label Text="Original size: {Binding OriginalSize} bytes"/>
+        <Label Text="Compressed size: {Binding CompressedSize} bytes"/>
+        
+        <Editor x:Name="ResultEditor" Text="{Binding Result}" HeightRequest="150" IsReadOnly="True"/>
+        
+        <Label Text="{Binding ErrorText}" TextColor="Red"/>
+    </VerticalStackLayout>
+</ContentPage>
